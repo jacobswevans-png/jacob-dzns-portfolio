@@ -27,7 +27,10 @@ export default {
       }),
     });
     if (!response.ok) {
-      console.error(`BotGhost webhook request failed: ${response.status}`);
+      const details = (await response.text().catch(() => "")).slice(0, 300);
+      console.error(`BotGhost webhook request failed: ${response.status} ${details}`);
+      return;
     }
+    console.log(`Forwarded ${rating}-star portfolio rating to BotGhost.`);
   },
 };
