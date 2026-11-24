@@ -272,10 +272,15 @@
   id="testRating"
   class="primary-btn rating-send"
   style="margin-left:10px;background:#263247;color:#ffffff;"
-  onclick="alert('Test successful! The button is working. No rating was submitted.')"
+  onclick="
+    document.querySelector('[data-rating=&quot;5&quot;]')?.click();
+    document.getElementById('discordUsername').value = 'test_user';
+    document.getElementById('ratingFeedback').value = 'This is a test portfolio rating.';
+  "
 >
   Test
 </button>
+
 
       <p class="pricing-note">Submitting sends your rating and optional feedback to my Netlify dashboard. No name or email is required.</p>
     </form>
