@@ -35,10 +35,11 @@ export default {
       "★".repeat(rating) + "☆".repeat(5 - rating);
 
     const payload = {
-      allowed_mentions: {
-        parse: []
-      },
-      embeds: [
+  content: "<@1336235437856919616>",
+  allowed_mentions: {
+    users: ["1336235437856919616"]
+  },
+  embeds: [
         {
           title: "New Portfolio Review",
           description:
