@@ -3,7 +3,8 @@ export default {
   async formSubmitted(event) {
     const data = event.data || {};
     // Only forward the portfolio rating form.
-    if (data["form-name"] !== "portfolio-rating") return;
+    if (data["form-name"] && data["form-name"] !== "portfolio-rating") return;
+
 
     const rating = Number(data.rating);
     if (!Number.isInteger(rating) || rating < 1 || rating > 5) return;
