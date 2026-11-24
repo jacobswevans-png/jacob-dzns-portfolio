@@ -50,17 +50,9 @@ const discordUsername = String(
           fields: [
 {
   name: "DISCORD USERNAME",
-  value: "```ansi\n\u001b[0;32m" +
-    discordUsername.replace(/[\x00-\x1F\x7F]/g, "") +
-    "\u001b[0m\n```",
+  value: `🟢 **${discordUsername.replace(/@/g, "@\u200b")}**`,
   inline: false
 },
-
-  {
-    name: "OVERALL RATING",
-    value: `${stars}  ${rating}/5`,
-    inline: false
-  },
             {
               name: "REVIEW FEEDBACK",
               value: feedback,
