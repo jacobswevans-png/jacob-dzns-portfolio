@@ -48,11 +48,16 @@ const discordUsername = String(
             "A new review has been submitted through the Jacob_dzns portfolio website.",
           color: 5793266,
           fields: [
-            {
-              name: "OVERALL RATING",
-              value: `${stars}  ${rating}/5`,
-              inline: false
-            },
+  {
+    name: "DISCORD USERNAME",
+    value: discordUsername,
+    inline: false
+  },
+  {
+    name: "OVERALL RATING",
+    value: `${stars}  ${rating}/5`,
+    inline: false
+  },
             {
               name: "REVIEW FEEDBACK",
               value: feedback,
