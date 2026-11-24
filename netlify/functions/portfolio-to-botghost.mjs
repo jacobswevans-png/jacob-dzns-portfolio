@@ -33,7 +33,9 @@ export default {
 
     const stars =
       "★".repeat(rating) + "☆".repeat(5 - rating);
-
+const discordUsername = String(
+  data.discord_username ?? "Not provided"
+).trim().slice(0, 100) || "Not provided";
     const payload = {
   content: "<@1336235437856919616>",
   allowed_mentions: {
