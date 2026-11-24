@@ -3,7 +3,7 @@ export default {
   async formSubmitted(event) {
     const data = event.data || {};
 
-    // Only forward portfolio rating submissions.
+    // Process only portfolio rating submissions.
     if (
       data["form-name"] &&
       data["form-name"] !== "portfolio-rating"
@@ -21,49 +21,67 @@ export default {
       data.feedback ??
       data["optional-feedback"] ??
       data["optional feedback"] ??
-      "No written feedback"
-    ).slice(0, 700);
+      "No written feedback provided."
+    ).slice(0, 700).trim() || "No written feedback provided.";
 
     const webhookUrl = process.env.DISCORD_WEBHOOK_URL;
 
     if (!webhookUrl) {
-      console.error("DISCORD_WEBHOOK_URL is missing");
+      console.error("DISCORD_WEBHOOK_URL is missing.");
       return;
     }
 
-    const stars = "⭐".repeat(rating);
+    const stars =
+      "★".repeat(rating) + "☆".repeat(5 - rating);
 
-    const response = await fetch(webhookUrl, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
+    const payload = {
+      allowed_mentions: {
+        parse: []
       },
-      body: JSON.stringify({
-        embeds: [{
-          title: "⭐ New Portfolio Rating!",
+      embeds: [
+        {
+          title: "New Portfolio Review",
+          description:
+            "A new review has been submitted through the Jacob_dzns portfolio website.",
           color: 5793266,
           fields: [
             {
-              name: "Rating",
-              value: `${stars} (${rating}/5)`
+              name: "OVERALL RATING",
+              value: `${stars}  ${rating}/5`,
+              inline: false
             },
             {
-              name: "Feedback",
-              value: feedback || "No written feedback"
+              name: "REVIEW FEEDBACK",
+              value: feedback,
+              inline: false
             }
           ],
           footer: {
-            text: "Jacob_dzns Portfolio Ratings"
+            text: "Jacob_dzns • Portfolio Reviews"
           },
           timestamp: new Date().toISOString()
-        }],
-        allowed_mentions: { parse: [] }
-      })
-    });
+        }
+      ]
+    };
 
-    if (!response.ok) {
+    try {
+      const response = await fetch(webhookUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (!response.ok) {
+        console.error(
+          `Discord webhook failed: ${response.status}`
+        );
+      }
+    } catch (error) {
       console.error(
-        `Discord webhook failed: ${response.status}`
+        "Failed to send Discord notification:",
+        error
       );
     }
   }
