@@ -1,121 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080c17"><meta name="description" content="Contact Jacob Dzns for urgent support, project orders or general support.">
 <title>Contact | Jacob Dzns</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080c17;color:#fff;font:15px Arial,sans-serif}
-main{max-width:900px;margin:auto;padding:35px 20px}
-a{color:#ff7d86;text-decoration:none}
-h1{font-size:40px;margin:35px 0 10px}
-p{color:#a0acc0;line-height:1.6}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin:30px 0}
-.card,form{background:#121a2c;border:1px solid #354157;border-radius:16px;padding:22px}
-.card{color:white;text-align:left;cursor:pointer}
-.card:hover{border-color:#ff7d86}
-.card h2{font-size:19px}
-.card span{color:#ff7d86;font-weight:bold}
-form{display:none;margin-top:20px}
-label{display:block;margin:15px 0 7px}
-input,select,textarea{width:100%;padding:13px;background:#0b1422;color:white;border:1px solid #354157;border-radius:9px;font:inherit}
-textarea{min-height:110px}
-button.submit{background:#ff7d86;color:#101521;border:0;padding:14px 20px;border-radius:10px;font-weight:bold;margin-top:20px;cursor:pointer}
-.status{min-height:20px}
+:root{color-scheme:dark;--bg:#080c17;--card:#121a2c;--border:#28354c;--muted:#a0acc0;--pink:#ff7d86;--text:#f6f8ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse 650px 400px at 85% 0,#ff7d8615,transparent),#080c17;color:var(--text);font:15px/1.6 Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}a{color:inherit;text-decoration:none}.shell{width:min(1020px,calc(100% - 36px));margin:auto}
+header{border-bottom:1px solid #ffffff12;background:#080c17e6}nav{height:76px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:850}.mark{display:grid;place-items:center;width:37px;height:37px;border-radius:12px;background:linear-gradient(130deg,#ff7d86,#ffc1a2);color:#101521;font-weight:900}.back{border:1px solid #33445d;padding:10px 13px;border-radius:10px;font-size:13px;font-weight:750}
+main{padding:68px 0 90px}.kicker{color:var(--pink);font-size:12px;font-weight:850;letter-spacing:2px;text-transform:uppercase}h1{font-size:clamp(42px,7vw,66px);line-height:1.1;letter-spacing:-.06em;margin:12px 0 14px}.intro{color:var(--muted);margin:0 0 32px;max-width:630px}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.choice{background:linear-gradient(145deg,#151e31,#101725);border:1px solid #303e55;border-radius:20px;padding:23px;text-align:left;color:var(--text);cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;min-height:216px;transition:border-color .15s,transform .15s}.choice:hover,.choice:focus-visible{border-color:var(--pink);transform:translateY(-2px)}.choice[aria-pressed=true]{border-color:var(--pink);box-shadow:0 0 0 1px #ff7d8655}.choice .symbol{font-size:28px}.choice strong{font-size:19px;line-height:1.25;margin:17px 0 8px}.choice .sub{color:var(--muted);font-size:13px;line-height:1.5}.choice .action{color:#ffabb0;font-weight:850;font-size:12px;margin-top:auto;padding-top:16px}
+.form-card{margin-top:27px;padding:30px;background:#121a2c;border:1px solid var(--border);border-radius:22px}.form-card[hidden]{display:none}h2{font-size:24px;letter-spacing:-.03em;margin:0 0 8px}.form-intro{font-size:13px;color:var(--muted);margin:0 0 20px}label{display:block;margin:15px 0 7px;color:#d8e1f2;font-size:13px;font-weight:750}input,textarea,select{width:100%;padding:12px 14px;color:var(--text);font:inherit;background:#0b1422;border:1px solid #354157;border-radius:11px}textarea{min-height:135px;resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid #ff7d8677;outline-offset:1px}.submit{margin-top:18px;border:0;border-radius:12px;padding:14px 20px;background:var(--pink);color:#101521;font:inherit;font-weight:850;cursor:pointer}.submit:disabled{opacity:.6;cursor:wait}.status{min-height:24px;font-size:13px;color:#b4c2d3}.note{color:#8f9db2;font-size:12px;margin:15px 0 0}.trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}footer{border-top:1px solid #26334a;padding:24px 0;color:#8798b1;font-size:12px} @media(max-width:740px){main{padding:47px 0 70px}.choices{grid-template-columns:1fr}.choice{min-height:0}.form-card{padding:23px}}
 </style>
 </head>
 <body>
-<main>
-<a href="/">← Back to Portfolio</a>
-<h1>Contact Jacob Dzns</h1>
-<p>Choose how you'd like to get in touch.</p>
-
-<div class="grid">
-<button class="card" onclick="urgent()">
-<h2>✉ Email Support</h2>
-<p>Urgent enquiries requiring attention.</p>
-<span>Send an email →</span>
-</button>
-
-<button class="card" onclick="show('order')">
-<h2>✦ Order a Project</h2>
-<p>Order a banner, logo, Discord bot or other design.</p>
-<span>Start an order →</span>
-</button>
-
-<button class="card" onclick="show('support')">
-<h2>◉ Support Form</h2>
-<p>For non-urgent questions and assistance.</p>
-<span>Open support form →</span>
-</button>
-</div>
-
-<form id="contactForm">
-<h2 id="formTitle"></h2>
-
-<label for="sender">Name or Discord Username *</label>
-<input id="sender" name="sender" maxlength="90" required>
-
-<label for="reply">Contact Email or Discord Username *</label>
-<input id="reply" name="reply" maxlength="150" required>
-
-<label for="subject">Subject / Project Type *</label>
-<input id="subject" name="subject" maxlength="110" required>
-
-<label for="message">Your Message *</label>
-<textarea id="message" name="message" maxlength="1800" required></textarea>
-
-<input type="text" name="website" id="website" style="display:none" tabindex="-1" autocomplete="off">
-
-<button class="submit" type="submit">Send Enquiry →</button>
-<p id="status" class="status" role="status"></p>
-</form>
-</main>
-
+<header><nav class="shell"><a class="brand" href="/"><span class="mark">J</span>Jacob Dzns</a><a class="back" href="/">← Portfolio</a></nav></header>
+<main class="shell">
+<div class="kicker">Contact &amp; Support</div><h1>How can I help<span style="color:var(--pink)">?</span></h1>
+<p class="intro">Choose the option that fits your enquiry. For an urgent matter, email directly. To commission a design or ask a general question, use the appropriate form below.</p>
+<section class="choices" aria-label="Contact options">
+<button class="choice" id="urgent" type="button"><span class="symbol" aria-hidden="true">✉️</span><strong>Email Support</strong><span class="sub">Urgent requests that need attention.</span><span class="action">Open email app ↗</span></button>
+<button class="choice" id="orderChoice" type="button" aria-controls="orderSection" aria-pressed="false"><span class="symbol" aria-hidden="true">✦</span><strong>Order a Project</strong><span class="sub">Request a banner, logo, Discord bot or other design work.</span><span class="action">Start an order ↗</span></button>
+<button class="choice" id="supportChoice" type="button" aria-controls="supportSection" aria-pressed="false"><span class="symbol" aria-hidden="true">◉</span><strong>Support Form</strong><span class="sub">Non-urgent questions, feedback or help.</span><span class="action">Open support form ↗</span></button>
+</section>
+<p class="status" id="urgentStatus" role="status" aria-live="polite"></p>
+<section id="orderSection" class="form-card" hidden aria-labelledby="orderTitle">
+<h2 id="orderTitle">Order a Project</h2><p class="form-intro">Describe the project you'd like to commission. Submitting an enquiry does not automatically place a paid order.</p>
+<form data-kind="order">
+<label for="orderSender">Your name or Discord username *</label><input id="orderSender" name="sender" maxlength="90" required placeholder="Your username">
+<label for="orderReply">How should I contact you? *</label><input id="orderReply" name="reply" maxlength="150" required placeholder="Discord username or email">
+<label for="projectType">Project type *</label><select id="projectType" name="subject" required><option value="">Select a project</option><option>Discord Banner</option><option>Logo</option><option>Server Icon</option><option>Discord Bot (25+ Commands)</option><option>Animated Graphic</option><option>Other Project</option></select>
+<label for="orderMessage">Project details *</label><textarea id="orderMessage" name="message" maxlength="1800" required placeholder="What do you need? Include your style preferences, deadline and other useful information."></textarea>
+<div class="trap" aria-hidden="true"><label>Leave blank<input tabindex="-1" autocomplete="off" name="website"></label></div>
+<button type="submit" class="submit">Send Project Enquiry ↗</button><p class="status" role="status" aria-live="polite"></p>
+</form></section>
+<section id="supportSection" class="form-card" hidden aria-labelledby="supportTitle">
+<h2 id="supportTitle">Support Form</h2><p class="form-intro">For general or non-urgent questions. Please don't send passwords or sensitive information.</p>
+<form data-kind="support">
+<label for="supportSender">Your name or Discord username *</label><input id="supportSender" name="sender" maxlength="90" required placeholder="Your username">
+<label for="supportReply">How should I contact you? *</label><input id="supportReply" name="reply" maxlength="150" required placeholder="Discord username or email">
+<label for="supportSubject">What is your question about? *</label><input id="supportSubject" name="subject" maxlength="110" required placeholder="e.g. Pricing or project update">
+<label for="supportMessage">Your message *</label><textarea id="supportMessage" name="message" maxlength="1800" required placeholder="Explain how I can help."></textarea>
+<div class="trap" aria-hidden="true"><label>Leave blank<input tabindex="-1" autocomplete="off" name="website"></label></div>
+<button type="submit" class="submit">Send Support Request ↗</button><p class="status" role="status" aria-live="polite"></p>
+</form></section>
+<p class="note">Messages submitted through the forms are sent privately through your configured Cloudflare contact webhook. Urgent email is separate and needs a working support email address.</p>
+</main><footer><div class="shell">© <span id="year"></span> Jacob Dzns. All rights reserved.</div></footer>
 <script>
-let category="support";
-
-function urgent(){
-location.href="mailto:support@jacob-dzns.com?subject="+
-encodeURIComponent("Urgent Support - Jacob Dzns");
-}
-
-function show(type){
-category=type;
-document.getElementById("formTitle").textContent=
-type==="order"?"Order a Project":"Support Form";
-document.getElementById("contactForm").style.display="block";
-document.getElementById("contactForm").scrollIntoView({behavior:"smooth"});
-}
-
-document.getElementById("contactForm").addEventListener("submit",async e=>{
-e.preventDefault();
-const form=e.currentTarget;
-if(!form.reportValidity())return;
-const status=document.getElementById("status");
-const button=form.querySelector(".submit");
-button.disabled=true;
-status.textContent="Sending...";
-
-try{
-const data=Object.fromEntries(new FormData(form));
-data.category=category;
-const response=await fetch("/api/contact",{
-method:"POST",
-headers:{"Content-Type":"application/json"},
-body:JSON.stringify(data)
-});
-const result=await response.json();
-if(!response.ok||!result.ok)throw Error(result.error||"Sending failed");
-status.textContent="Enquiry sent successfully!";
-form.reset();
-}catch(error){
-status.textContent=error.message||"Something went wrong.";
-}finally{
-button.disabled=false;
-}
-});
-</script>
-</body>
-</html>
+  // Set this to an email address that you own and can receive messages at.
+  // Urgent support mailbox
+  const SUPPORT_EMAIL = 'support@jacob-dzns.com';
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('urgent').addEventListener('click', () => {
+    const status = document.getElementById('urgentStatus');
+    if (!SUPPORT_EMAIL) {
+      status.textContent = 'Urgent email support is not configured yet. Add your support email address to contact.html.';
+      return;
+    }
+    const subject = encodeURIComponent('Urgent support — Jacob Dzns');
+    window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}`;
+  });
+  function show(kind) {
+    document.getElementById('urgentStatus').textContent = '';
+    document.getElementById('orderSection').hidden = kind !== 'order';
+    document.getElementById('supportSection').hidden = kind !== 'support';
+    document.getElementById('orderChoice').setAttribute('aria-pressed', String(kind === 'order'));
+    document.getElementById('supportChoice').setAttribute('aria-pressed', String(kind === 'support'));
+    document.getElementById(kind === 'order' ? 'orderSection' : 'supportSection').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  document.getElementById('orderChoice').addEventListener('click',()=>show('order'));
+  document.getElementById('supportChoice').addEventListener('click',()=>show('support'));
+  document.querySelectorAll('form[data-kind]').forEach(form=>form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(!form.reportValidity())return;
+    const button=form.querySelector('button[type=submit]');
+    const status=form.querySelector('[role=status]');
+    button.disabled=true;status.textContent='Sending…';
+    try {
+      const payload={...Object.fromEntries(new FormData(form).entries()),category:form.dataset.kind};
+      const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok||!result.ok) throw new Error(result.error||'Unable to send message.');
+      status.style.color='#9ff4c9'; status.textContent='Message sent successfully.';form.reset();
+    } catch(error){status.style.color='#ffadb3';status.textContent=error.message||'Something went wrong. Please try again.'}
+    finally{button.disabled=false}
+  }));
+</script></body></html>
