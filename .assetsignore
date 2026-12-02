@@ -1,0 +1,13 @@
+worker.js
+wrangler.jsonc
+wrangler.toml
+functions/
+netlify/
+.github/
+.env
+.env.*
+*.zip
+README*
+SETUP*
+package.json
+package-lock.json
