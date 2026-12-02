@@ -5,5 +5,11 @@
     "directory": "./",
     "binding": "ASSETS",
     "run_worker_first": true
-  }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "MAINTENANCE_KV",
+      "id": "PASTE_YOUR_NAMESPACE_ID_HERE"
+    }
+  ]
 }
