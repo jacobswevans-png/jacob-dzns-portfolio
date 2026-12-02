@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact | Jacob Dzns</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080c17;color:#fff;font:15px Arial,sans-serif}
+main{max-width:900px;margin:auto;padding:35px 20px}
+a{color:#ff7d86;text-decoration:none}
+h1{font-size:40px;margin:35px 0 10px}
+p{color:#a0acc0;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin:30px 0}
+.card,form{background:#121a2c;border:1px solid #354157;border-radius:16px;padding:22px}
+.card{color:white;text-align:left;cursor:pointer}
+.card:hover{border-color:#ff7d86}
+.card h2{font-size:19px}
+.card span{color:#ff7d86;font-weight:bold}
+form{display:none;margin-top:20px}
+label{display:block;margin:15px 0 7px}
+input,select,textarea{width:100%;padding:13px;background:#0b1422;color:white;border:1px solid #354157;border-radius:9px;font:inherit}
+textarea{min-height:110px}
+button.submit{background:#ff7d86;color:#101521;border:0;padding:14px 20px;border-radius:10px;font-weight:bold;margin-top:20px;cursor:pointer}
+.status{min-height:20px}
+</style>
+</head>
+<body>
+<main>
+<a href="/">← Back to Portfolio</a>
+<h1>Contact Jacob Dzns</h1>
+<p>Choose how you'd like to get in touch.</p>
+
+<div class="grid">
+<button class="card" onclick="urgent()">
+<h2>✉ Email Support</h2>
+<p>Urgent enquiries requiring attention.</p>
+<span>Send an email →</span>
+</button>
+
+<button class="card" onclick="show('order')">
+<h2>✦ Order a Project</h2>
+<p>Order a banner, logo, Discord bot or other design.</p>
+<span>Start an order →</span>
+</button>
+
+<button class="card" onclick="show('support')">
+<h2>◉ Support Form</h2>
+<p>For non-urgent questions and assistance.</p>
+<span>Open support form →</span>
+</button>
+</div>
+
+<form id="contactForm">
+<h2 id="formTitle"></h2>
+
+<label for="sender">Name or Discord Username *</label>
+<input id="sender" name="sender" maxlength="90" required>
+
+<label for="reply">Contact Email or Discord Username *</label>
+<input id="reply" name="reply" maxlength="150" required>
+
+<label for="subject">Subject / Project Type *</label>
+<input id="subject" name="subject" maxlength="110" required>
+
+<label for="message">Your Message *</label>
+<textarea id="message" name="message" maxlength="1800" required></textarea>
+
+<input type="text" name="website" id="website" style="display:none" tabindex="-1" autocomplete="off">
+
+<button class="submit" type="submit">Send Enquiry →</button>
+<p id="status" class="status" role="status"></p>
+</form>
+</main>
+
+<script>
+let category="support";
+
+function urgent(){
+location.href="mailto:support@jacob-dzns.com?subject="+
+encodeURIComponent("Urgent Support - Jacob Dzns");
+}
+
+function show(type){
+category=type;
+document.getElementById("formTitle").textContent=
+type==="order"?"Order a Project":"Support Form";
+document.getElementById("contactForm").style.display="block";
+document.getElementById("contactForm").scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("contactForm").addEventListener("submit",async e=>{
+e.preventDefault();
+const form=e.currentTarget;
+if(!form.reportValidity())return;
+const status=document.getElementById("status");
+const button=form.querySelector(".submit");
+button.disabled=true;
+status.textContent="Sending...";
+
+try{
+const data=Object.fromEntries(new FormData(form));
+data.category=category;
+const response=await fetch("/api/contact",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(data)
+});
+const result=await response.json();
+if(!response.ok||!result.ok)throw Error(result.error||"Sending failed");
+status.textContent="Enquiry sent successfully!";
+form.reset();
+}catch(error){
+status.textContent=error.message||"Something went wrong.";
+}finally{
+button.disabled=false;
+}
+});
+</script>
+</body>
+</html>
